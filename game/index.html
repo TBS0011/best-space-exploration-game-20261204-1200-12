@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOIDLIGHT SURVEY — chart the Kestrel Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="VOIDLIGHT SURVEY: pilot the survey ship SS Lumen across the Kestrel Reach, scan eight worlds and bring the log home"></canvas>
+
+  <div id="hud">
+    <div id="topbar">
+      <div class="stat"><span class="label">FUEL</span><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><span id="fuel-num" class="num">100</span></div>
+      <div class="stat"><span class="label">HULL</span><div class="bar"><div id="hull-bar" class="fill hull"></div></div><span id="hull-num" class="num">100</span></div>
+      <div class="stat"><span class="label">DATA</span><span id="data-num" class="num">0/8</span></div>
+      <div class="stat"><span class="label">SALVAGE</span><span id="salvage-num" class="num">0</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="time-num" class="num">00:00</span></div>
+      <button id="mute-btn" type="button">SOUND ON</button>
+    </div>
+
+    <div id="log-panel">
+      <h2>DISCOVERY LOG</h2>
+      <ul id="log-list"></ul>
+    </div>
+
+    <div id="bottombar">
+      <div id="objective-text">Survey all 8 worlds — 0/8 charted</div>
+      <div id="target-hint"></div>
+      <button id="scan-btn" type="button" disabled>SCAN [E]</button>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <div id="overlay-menu" class="overlay visible">
+    <div class="panel">
+      <h1>VOIDLIGHT SURVEY</h1>
+      <p class="tagline">Pilot the survey ship <strong>SS Lumen</strong> across the unmapped Kestrel Reach.</p>
+      <p>Chart all eight worlds — Ember, Tide, Verdant, Rust, Frost, Hollow, Gilt and home
+      station Haven — and log the anomalies drifting between them. Fuel burns while you
+      thrust; asteroids tear the hull. Dock at Haven to refuel, and bring the log home.</p>
+      <p class="controls"><strong>WASD / arrows</strong> thrust &nbsp;·&nbsp; <strong>click</strong> a world to lock it &nbsp;·&nbsp;
+      <strong>E</strong> scan &nbsp;·&nbsp; <strong>P</strong> pause &nbsp;·&nbsp; <strong>R</strong> restart &nbsp;·&nbsp; <strong>M</strong> mute</p>
+      <button id="launch-btn" type="button">LAUNCH SURVEY</button>
+      <p class="hint">Or press Enter. Survey all 8 worlds before the fuel — or the hull — runs out.</p>
+    </div>
+  </div>
+
+  <div id="overlay-paused" class="overlay">
+    <div class="panel">
+      <h1>PAUSED</h1>
+      <p>The Lumen holds position. The Reach waits.</p>
+      <button id="resume-btn" type="button">RESUME [P]</button>
+    </div>
+  </div>
+
+  <div id="overlay-won" class="overlay">
+    <div class="panel">
+      <h1>SURVEY COMPLETE</h1>
+      <p>All eight worlds of the Kestrel Reach are charted. The log is home.</p>
+      <p class="score">FINAL SCORE <span id="won-score">0</span></p>
+      <p id="won-stats"></p>
+      <button id="restart-btn-won" type="button">FLY AGAIN [R]</button>
+    </div>
+  </div>
+
+  <div id="overlay-lost" class="overlay">
+    <div class="panel">
+      <h1>SURVEY LOST</h1>
+      <p id="lost-reason">The survey is over.</p>
+      <p id="lost-stats"></p>
+      <button id="restart-btn-lost" type="button">TRY AGAIN [R]</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

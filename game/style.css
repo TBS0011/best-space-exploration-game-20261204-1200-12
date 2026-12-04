@@ -1,0 +1,289 @@
+/* VOIDLIGHT SURVEY — the interface fits the fiction: dark glass panels, amber
+   accents, big legible numbers over the starfield. The stage keeps the 1280x720
+   logical view and scales it to the window. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8eef7;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05070f;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 1280 / 720));
+  height: min(100vh, calc(100vw * 720 / 1280));
+  display: block;
+  touch-action: none;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  width: min(100vw, calc(100vh * 1280 / 720));
+  height: min(100vh, calc(100vw * 720 / 1280));
+  margin: auto;
+  pointer-events: none;
+}
+
+#hud.dimmed #topbar,
+#hud.dimmed #log-panel,
+#hud.dimmed #bottombar {
+  opacity: 0.35;
+}
+
+#topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(5, 7, 15, 0.85), rgba(5, 7, 15, 0));
+  font-size: 15px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #93a3bd;
+  font-size: 12px;
+}
+
+.num {
+  font-weight: 700;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 90px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 5px;
+}
+
+.fill.fuel { background: #4fc3f7; }
+.fill.hull { background: #7ddc8a; }
+
+#mute-btn {
+  margin-left: auto;
+  pointer-events: auto;
+  background: rgba(8, 14, 28, 0.8);
+  color: #e8eef7;
+  border: 1px solid #2a3a55;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: 700 12px system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+#log-panel {
+  position: absolute;
+  top: 58px;
+  right: 12px;
+  width: 300px;
+  max-height: 330px;
+  overflow: hidden;
+  background: rgba(8, 14, 28, 0.82);
+  border: 1px solid #2a3a55;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+#log-panel h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #ffd166;
+}
+
+#log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b8c7de;
+}
+
+#log-list li {
+  padding: 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#log-list li:first-child { border-top: none; }
+
+.log-time {
+  color: #7df9d8;
+  font-weight: 700;
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-empty { color: #93a3bd; }
+
+#bottombar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  background: linear-gradient(rgba(5, 7, 15, 0), rgba(5, 7, 15, 0.85));
+  font-size: 14px;
+}
+
+#objective-text {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+#target-hint {
+  color: #93a3bd;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+#scan-btn {
+  pointer-events: auto;
+  background: #ffd166;
+  color: #1a1405;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font: 700 15px system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#scan-btn:disabled {
+  background: rgba(255, 255, 255, 0.12);
+  color: #93a3bd;
+  cursor: default;
+}
+
+#toast {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 14, 28, 0.9);
+  border: 1px solid #ffd166;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffd166;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#toast.visible { opacity: 1; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 10, 0.62);
+}
+
+.overlay.visible { display: flex; }
+
+.panel {
+  width: 620px;
+  max-width: 88%;
+  background: rgba(8, 14, 28, 0.94);
+  border: 1px solid #2a3a55;
+  border-radius: 14px;
+  padding: 28px 34px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.panel h1 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  letter-spacing: 0.14em;
+  color: #ffd166;
+}
+
+.panel p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #c6d2e4;
+}
+
+.panel .tagline { font-size: 17px; color: #e8eef7; }
+.panel .controls { font-size: 14px; color: #93a3bd; }
+.panel .hint { font-size: 13px; color: #93a3bd; }
+
+.panel button {
+  background: #ffd166;
+  color: #1a1405;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 34px;
+  margin-top: 10px;
+  font: 700 17px system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.panel .score {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8eef7;
+}
+
+.panel .score span {
+  color: #ffd166;
+  font-size: 30px;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
